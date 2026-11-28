@@ -1,0 +1,6 @@
+Real Auggie 1.2.3, Linux, relative entrypoint, pane 110x30
+  59954 node-MainThread node ./.l/auggie --offline --no-session --no-extensions --no-skills --no-rules --no-prompt-templates --no-themes --augment-cache-dir {run-worktree}/.l/cache --log-file {run-worktree}/.l/auggie.log
+harness ancestry: comm auggie
+lock inspection: held, live harness: true
+reclaim blocked for verified holder
+ 100485 node-MainThread node ../auggie --offline --no-session --no-extensions --no-skills --no-rules --no-prompt-templates --no-themes --augment-cache-dir {run-worktree}/.l/cache2 --log-file {run-worktree}/.l/auggie2.log

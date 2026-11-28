@@ -1,0 +1,98 @@
+Real Auggie 1.2.3, Linux, relative entrypoint, pane 110x30
+  59954 node-MainThread node ./.l/auggie --offline --no-session --no-extensions --no-skills --no-rules --no-prompt-templates --no-themes --augment-cache-dir {run-worktree}/.l/cache --log-file {run-worktree}/.l/auggie.log
+harness ancestry: comm auggie
+lock inspection: held, live harness: true
+reclaim blocked for verified holder
+ 100485 node-MainThread node ../auggie --offline --no-session --no-extensions --no-skills --no-rules --no-prompt-templates --no-themes --augment-cache-dir {run-worktree}/.l/cache2 --log-file {run-worktree}/.l/auggie2.log
+Removed empty launch directory while real Auggie remains running
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/e23eae100e8855e76bd5f13a5aa441ed154b6186420419c13fa560c0874af46a/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/bf05547144ae
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/f64c34113d5f994d0baca3b6e5347a47eeaf4db796ce4a14512210948fad4cc5/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/b5ed6c819cb8
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/9a5182b82585d9d4029f641e44e51291bcb3dc068a1633dc06e90deb8633eb7e/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/3ad2142db5bf
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/76dcaac786f8967baad8935de3ff5df8dd740cbdaed1bd3ee35f99ba6a37d3d2/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/b72a450f6fb8
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/b3830505a9becc7e9a6388a2564eda1d4d8b3d13578d142e5c0d982364cba54c/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/bf6f282c3130
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/63d054c08170051bac073d48ed0f3bd88fb81ebf44c5d2e15786e04577b15658/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/4d09c991e5aa
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/f63723f83eaca16d082e7263a92703c436baec3a2abf6ac5c2d2bb4119ffc4d9/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/6e34a993d398
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/2d1b361538d8014754713ff1e6fea2350aeab3ac7f6537f6e1dc32d848c2fdf2/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/e747e8a9c77c
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/1380e335d5c58ecf34f27788aa619b6444adda612092cb9d5f5f33647dfde3bf/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/f1e25c931139
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/99f0f8a86a1a4d64b9f89ac04dfb8ac7ac26283f91f815f5be0362ec4e83134d/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/84f5124677c5
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/de60aa04ffee6afd6a6c5625765ba92f650d44d6feb8914d48eb6de95c271d77/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/373e3961e2e9
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/b3125d8e688b17b83163318f83843adcebeb61731435aec86978aa88a3244bcb/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/62b84b56fa172aef0c1808fb0cc58f8a487fd9cda2cfcadfd165057a0dfe8e1c/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/b0590d426262
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/1dc24bfa790c
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/35eafbd8dd469fb6c5156eebe637d6c4aaa0eed3aa3fc6b0f810fc1d4e4da755/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/4f1eb26c523f
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/fa34d18ba1df9dd16e43c2622e78f3c42d4f41a473ac2b0bdff63e89b2262ed1/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/f6a085ec2f773c4eee671288519c42bd852fcbba90d4080f9bc685e9cdd08be6/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/e3271144f4ba
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/93a767c309a0
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/d4487f83a4f931db0daf75e2c43802c7169168458d9194b187c2fc04f00fa900/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/bc7d53977770
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/67f9fb5c233a7d22a23904eb387a4cf041263d1dc43e3d4aeda1599688f569ff/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/a0cc7030efd8
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/06ab319ff37d9da82bbf61c2a8d3a404d855b2e95734240105044bdb92bdafbd/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/dbea3bc8e97b
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/b17255d1b152f5b9dfc777507949bb6643f56df522de6df0522d273d563f2e91/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/7d7d47155a273dec7c00eb77f2d48facd7c24bf120fe21801cf4c7a701076ff8/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/dd6dabe69dcb
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/0b26b34587be
+      Output information may be incomplete.
+p100485
+n/home/mike/.no-mistakes/worktrees/a598f809e305/01M8GJMXRFGRGNGBEP63X3PZZ6
+Auggie identity result: 2 (expected unknown=2)
+lock inspection: unknown, live harness: false
+reclaim blocked for unresolved live holder
+Unrelated real Node identity result: 1 (expected rejected=1)
+unrelated Node lock inspection: unknown

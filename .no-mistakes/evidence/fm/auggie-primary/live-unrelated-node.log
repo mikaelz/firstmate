@@ -1,0 +1,2 @@
+Unrelated real Node matcher: 1 (expected rejected=1)
+Lock inspection: unknown, live harness: false (expected unknown/false for existing non-harness process)

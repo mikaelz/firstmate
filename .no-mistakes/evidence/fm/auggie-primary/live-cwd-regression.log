@@ -1,0 +1,13 @@
+Real Node with synthetic relative script, deleted cwd; native lsof, no process-data mocks
+ 173145 node-MainThread node ./hold.cjs
+p173145
+n/home/mike/.no-mistakes/worktrees/a598f809e305/01M8GJMXRFGRGNGBEP63X3PZZ6/.l/gone (deleted)
+pwd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+Current matcher: 2 (expected unknown=2)
+pwd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+Persisted holder inspection: unknown
+pwd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+Unresolved live holder protected from reclaim
+pwd: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+{run-worktree}/.l/previous-auggie-lib.sh: line 192: cd: {run-worktree}/.l/gone (deleted): No such file or directory
+Previous matcher on identical live process: 1 (regression expected=1)
