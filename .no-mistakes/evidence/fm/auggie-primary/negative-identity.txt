@@ -1,0 +1,6 @@
+Unrelated real Node process has auggie in its script filename; it must never own the session lock.
+1835908 node-MainThread node {run-worktree}/.live-auggie/auggie-unrelated.cjs
+lock: stale (pid 1835908 dead or not a harness)
+blocks_reclaim_exit=1
+After the real Auggie session exits, its former lock must be stale:
+lock: stale (pid 1725181 dead or not a harness)

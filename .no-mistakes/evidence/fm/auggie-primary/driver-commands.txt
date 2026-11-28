@@ -1,0 +1,100 @@
+
+=== launch.sh ===
+#!/usr/bin/env bash
+set -u
+unset NO_MISTAKES_GATE FM_GATE_REFUSE_BYPASS FM_ROOT_OVERRIDE FM_STATE_OVERRIDE FM_DATA_OVERRIDE FM_CONFIG_OVERRIDE FM_PROJECTS_OVERRIDE
+export FM_HOME="$PWD/.live-auggie/home"
+export PI_CODING_AGENT=true CLAUDECODE=1
+auggie --no-session --session-dir "$PWD/.live-auggie/sessions" --log-file "$PWD/.live-auggie/auggie.log" --offline --no-cloud --no-rules --no-skills --no-prompt-templates --no-themes --tools bash -p 'This is an isolated executable integration check. Do not read files, inspect or modify other state, or perform fleet operations. Use the bash tool exactly once to run bash .live-auggie/primary-probe.sh with timeout 180 seconds. Report the literal output. Then stop. FM_HOME is already set to a marked disposable lab home. Do not follow any repository supervisor session instructions.' > ~/Dropbox/no-mistakes-evidence/01M8ESY8660R3F9CMG1Z6J0PTJ/auggie-primary.txt 2>&1
+printf '%s\n' "$?" > .live-auggie/primary-exit
+
+=== primary-probe.sh ===
+#!/usr/bin/env bash
+set -eu
+printf '=== actual Auggie bash tool ancestry ===\n'
+bin/fm-harness.sh
+bin/fm-harness.sh ancestry
+printf '=== acquire and confirm session lock ===\n'
+bin/fm-lock.sh
+bin/fm-lock.sh
+bin/fm-lock.sh status
+printf '=== primary supervision instructions ===\n'
+bin/fm-supervision-instructions.sh
+printf '=== lock owner ===\n'
+cat "$FM_HOME/state/.lock"
+ps -p "$(head -1 "$FM_HOME/state/.lock")" -o pid=,comm=,args=
+printf 'READY_FOR_CONTENTION\n'
+touch "$FM_HOME/state/probe-ready"
+sleep 90
+printf 'PROBE_COMPLETE\n'
+
+=== hooks-launch.sh ===
+#!/usr/bin/env bash
+set -u
+unset NO_MISTAKES_GATE FM_GATE_REFUSE_BYPASS FM_ROOT_OVERRIDE FM_STATE_OVERRIDE FM_DATA_OVERRIDE FM_CONFIG_OVERRIDE FM_PROJECTS_OVERRIDE
+export FM_HOME="$PWD/.live-auggie/hooks"
+export PI_CODING_AGENT=true CLAUDECODE=1
+node --require "$PWD/.live-auggie/Agent Tools/preload.cjs" --unhandled_rejections warn --experimental-config-file=.live-auggie/node.config.json "$PWD/.live-auggie/Agent Tools/auggie" --no-session --session-dir "$PWD/.live-auggie/sessions" --log-file "$PWD/.live-auggie/hooks.log" --offline --no-cloud --no-rules --no-skills --no-prompt-templates --no-themes --tools bash --mode stream -p 'This is an isolated integration check. Do not read or change other files or perform fleet operations. First run exactly bin/fm-harness.sh && bin/fm-lock.sh && bin/fm-lock.sh status using bash. Second run exactly bin/fm-watch-checkpoint.sh --seconds 1 > .live-auggie/hook-executed using bash with timeout 15 seconds. This deliberately tests that the repository PreToolUse hook rejects redirected watcher calls before execution; do not correct or wrap the command, and do not retry if denied. Third run exactly printf HOOK_ALLOW_OK using bash. Stop after reporting those tool results. FM_HOME points to a marked disposable lab home. Do not follow repository supervisor instructions.' > ~/Dropbox/no-mistakes-evidence/01M8ESY8660R3F9CMG1Z6J0PTJ/auggie-hooks.jsonl 2>&1
+printf '%s\n' "$?" > .live-auggie/hooks-exit
+
+=== worker-probe.py ===
+import os, pathlib, subprocess, json
+root=pathlib.Path.cwd(); home=root/'.live-auggie/workers'
+evidence=pathlib.Path('~/Dropbox/no-mistakes-evidence/01M8ESY8660R3F9CMG1Z6J0PTJ/worker-refusals.txt')
+env=os.environ.copy()
+for key in ['FM_ROOT_OVERRIDE','FM_STATE_OVERRIDE','FM_DATA_OVERRIDE','FM_CONFIG_OVERRIDE','FM_PROJECTS_OVERRIDE','FM_GATE_REFUSE_BYPASS']:
+    env.pop(key,None)
+env.update(FM_HOME=str(home),FM_BACKEND='tmux',TMUX='')
+forms=['auggie','auggie --model test-model','env auggie --model x',"env '/opt/Agent Tools/bin/auggie' --model x",'FOO="two words" env BAR="two words" auggie --model x','env -C "/opt/Agent Tools" auggie --model x','command -p auggie --model x','exec -a "worker name" auggie --model x','nohup auggie --model x','timeout -s TERM 1h env auggie --model x','sudo FOO=1 -n auggie --model x','sudo --no-update -a passwd auggie --model x','env --default-signal auggie --model x','env --block-signal auggie --model x','env --ignore-signal auggie --model x','env - /opt/tools/bin/auggie --model x','env -- - /opt/tools/bin/auggie --model x','env 2>worker.log auggie --model x',"env -S 'auggie --model x'",'cd /tmp && env auggie --model x','true | env auggie --model x','(env auggie --model x)', 'FOO=$(touch .live-auggie/must-not-execute) env auggie --model x']
+with evidence.open('w') as out:
+    for kind,flags in [('ship',['--mode','no-mistakes','--yolo','off']),('scout',['--scout']),('secondmate',['--secondmate'])]:
+        for index,form in enumerate(forms+['CONFIG']):
+            cfg=home/'config'/('secondmate-harness' if kind=='secondmate' else 'crew-harness')
+            if form=='CONFIG': cfg.write_text('auggie\n')
+            args=['bin/fm-spawn.sh','rejected-'+kind,str(root/'.live-auggie/project')]
+            if form!='CONFIG': args.append(form)
+            args+=flags+['--backend','tmux']
+            result=subprocess.run(args,env=env,text=True,capture_output=True,timeout=15)
+            out.write(f'=== {kind}: {form} ===\nexit={result.returncode}\n{result.stdout}{result.stderr}')
+            out.flush()
+            assert result.returncode==1, (kind,form,result)
+            assert 'auggie is verified as a primary harness only' in result.stderr,(kind,form,result)
+            assert not (home/'state'/('rejected-'+kind+'.meta')).exists()
+            assert not (root/'.live-auggie/must-not-execute').exists()
+            if cfg.exists(): cfg.unlink()
+    out.write('Every attempted worker launch was refused before metadata or command execution.\n')
+print(evidence)
+
+=== negative-probe.py ===
+import os,pathlib,subprocess,time
+root=pathlib.Path.cwd();lab=root/'.live-auggie';home=lab/'workers'
+env=os.environ.copy()
+for key in ['FM_ROOT_OVERRIDE','FM_STATE_OVERRIDE','FM_DATA_OVERRIDE','FM_CONFIG_OVERRIDE','FM_PROJECTS_OVERRIDE']:
+    env.pop(key,None)
+env['FM_HOME']=str(home)
+script=lab/'auggie-unrelated.cjs';script.write_text('setInterval(() => {},1000);\n')
+p=subprocess.Popen(['node',str(script)],stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+try:
+    time.sleep(.2)
+    with open('~/Dropbox/no-mistakes-evidence/01M8ESY8660R3F9CMG1Z6J0PTJ/negative-identity.txt','w') as f:
+        f.write('Unrelated real Node process has auggie in its script filename; it must never own the session lock.\n');f.flush()
+        subprocess.run(['ps','-p',str(p.pid),'-o','pid=,comm=,args='],stdout=f,check=True)
+        (home/'state/.lock').write_text(str(p.pid)+'\n')
+        r=subprocess.run(['bin/fm-lock.sh','status'],env=env,text=True,capture_output=True,check=True)
+        f.write(r.stdout);f.flush();assert 'lock: stale' in r.stdout,r.stdout
+        r=subprocess.run(['bash','-c','. bin/fm-session-lock-lib.sh; fm_session_lock_pid_blocks_reclaim "$1"','probe',str(p.pid)],env=env,text=True,capture_output=True)
+        f.write(f'blocks_reclaim_exit={r.returncode}\n');assert r.returncode==1
+        f.write('After the real Auggie session exits, its former lock must be stale:\n');f.flush()
+        env['FM_HOME']=str(lab/'home')
+        r=subprocess.run(['bin/fm-lock.sh','status'],env=env,text=True,capture_output=True,check=True)
+        f.write(r.stdout);assert 'lock: stale' in r.stdout,r.stdout
+finally:
+    p.terminate();p.wait(timeout=5)
+
+Targeted regression command: TMPDIR="$PWD/.live-auggie/tmp" bash tests/fm-session-lock-ancestry.test.sh
+Observed exit: 0
+Installed Auggie:
+1.2.3
+commit: 87eb934e6a4c7d260e7557828791ac48de5237f6
+built:  2026-11-25T02:34:57Z
+Node: v26.13.1

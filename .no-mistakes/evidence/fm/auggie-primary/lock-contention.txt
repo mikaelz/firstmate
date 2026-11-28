@@ -1,0 +1,8 @@
+=== inspect live Auggie holder ===
+lock: held by live harness pid 1725181
+1725181
+=== competing session attempts acquisition ===
+error: another live firstmate session holds the lock (pid 1725181); operate read-only until resolved
+competitor_exit=1
+=== unchanged holder ===
+1725181

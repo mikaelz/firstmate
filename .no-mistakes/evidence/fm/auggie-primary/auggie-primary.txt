@@ -1,0 +1,44 @@
+=== actual Auggie bash tool ancestry ===
+auggie
+comm auggie
+=== acquire and confirm session lock ===
+lock acquired: harness pid 1725181
+lock acquired: harness pid 1725181
+lock: held by live harness pid 1725181
+=== primary supervision instructions ===
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: auggie
+================================================================================
+Current state:
+- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.
+- Away/quiet mode: inactive.
+- X mode: inactive; use the default watcher cadence.
+- Ordinary wake: take the next foreground bin/fm-watch-checkpoint.sh checkpoint as directed below, before this turn ends.
+
+Mode: Auggie foreground checkpoint.
+
+When this session owns supervision and away mode is not active:
+1. Drain first with `bin/fm-wake-drain.sh`.
+   After handling all emitted wakes and reconciling open decisions and unread status lines, run the exact `--ack-through` command printed as `WAKE_ACK_REQUIRED`; until then the work remains durable for idempotent re-handling after interruption.
+2. Source `{run-worktree}/.live-auggie/home/config/x-mode.env` first when Relay is active.
+3. First cycle: run one foreground watcher checkpoint with `bin/fm-watch-checkpoint.sh --seconds "${FM_CODEX_WATCH_CHECKPOINT:-180}"` as its own bash tool call.
+   Pass that call an explicit tool timeout above the checkpoint bound, for example 240 seconds for the 180-second default, so the tool never kills the watcher mid-cycle; auggie's timeout kills the whole process tree.
+4. Ordinary wake: if the command prints `signal:`, `stale:`, `check:`, or `heartbeat`, drain queued wakes, handle that wake, then start the next checkpoint.
+5. If the command prints `checkpoint:` or exits 124 with no wake, drain queued wakes anyway, process any queued user message now visible to you, then start the next checkpoint.
+6. Start the next checkpoint before ending any turn while supervision is needed.
+   No hook enforces this on auggie: its Stop hook runs in the background, cannot block, and its output never reaches you, so this instruction is the only guard against a turn ending blind.
+7. Never use shell `&` for firstmate watcher supervision, and do not run `bin/fm-watch-arm.sh` as normal supervision.
+   A backgrounded, piped, or bundled watcher command is denied by the PreToolUse seatbelt (`bin/fm-arm-pretool-check.sh`) registered in `.augment/settings.json`.
+8. Failure or missing cycle only: drain queued wakes, inspect the failure, then start a fresh foreground checkpoint.
+
+Auggie cannot reason while a foreground tool call is running.
+The bounded checkpoint returns control regularly so user messages and queued wakes can be handled.
+[`turnend-guard.md`](../turnend-guard.md) owns the auggie compatibility limits.
+
+=== lock owner ===
+1725181
+1725181 node-MainThread node ~/.local/bin/auggie --no-session --session-dir {run-worktree}/.live-auggie/sessions --log-file {run-worktree}/.live-auggie/auggie.log --offline --no-cloud --no-rules --no-skills --no-prompt-templates --no-themes --tools bash -p This is an isolated executable integration check. Do not read files, inspect or modify other state, or perform fleet operations. Use the bash tool exactly once to run bash .live-auggie/primary-probe.sh with timeout 180 seconds. Report the literal output. Then stop. FM_HOME is already set to a marked disposable lab home. Do not follow any repository supervisor session instructions.
+READY_FOR_CONTENTION
+PROBE_COMPLETE
+
+Request ID: e5ef083a-c245-4739-a5fd-20f3b39a19f5

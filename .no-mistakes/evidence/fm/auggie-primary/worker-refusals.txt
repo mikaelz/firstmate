@@ -1,93 +1,289 @@
-ship explicit exit=1 primary_only=True
-ship config exit=1 primary_only=True
-ship direct exit=1 primary_only=True
-ship env exit=1 primary_only=True
-ship env-options exit=1 primary_only=True
-ship env-default exit=1 primary_only=True
-ship env-block exit=1 primary_only=True
-ship env-ignore exit=1 primary_only=True
-ship env-equals exit=1 primary_only=True
-ship env-dash exit=1 primary_only=True
-ship env-end-dash exit=1 primary_only=False
-ship env-nested-dash exit=1 primary_only=True
-ship command exit=1 primary_only=True
-ship exec exit=1 primary_only=True
-ship nohup exit=1 primary_only=True
-ship sudo exit=1 primary_only=True
-ship timeout exit=1 primary_only=True
-ship assignments exit=1 primary_only=True
-ship sudo-assignments exit=1 primary_only=True
-ship sudo-interspersed exit=1 primary_only=False
-ship sudo-auth exit=1 primary_only=True
-ship sudo-login-class exit=1 primary_only=True
-ship sudo-no-update exit=1 primary_only=True
-ship quoted exit=1 primary_only=True
-ship double-quoted exit=1 primary_only=True
-ship redirection exit=1 primary_only=True
-ship leading-redirection exit=1 primary_only=True
-ship nested exit=1 primary_only=True
-ship env-split exit=1 primary_only=True
-ship env-search exit=1 primary_only=True
-ship no-evaluation exit=1 primary_only=True
-scout explicit exit=1 primary_only=True
-scout config exit=1 primary_only=True
-scout direct exit=1 primary_only=True
-scout env exit=1 primary_only=True
-scout env-options exit=1 primary_only=True
-scout env-default exit=1 primary_only=True
-scout env-block exit=1 primary_only=True
-scout env-ignore exit=1 primary_only=True
-scout env-equals exit=1 primary_only=True
-scout env-dash exit=1 primary_only=True
-scout env-end-dash exit=1 primary_only=False
-scout env-nested-dash exit=1 primary_only=True
-scout command exit=1 primary_only=True
-scout exec exit=1 primary_only=True
-scout nohup exit=1 primary_only=True
-scout sudo exit=1 primary_only=True
-scout timeout exit=1 primary_only=True
-scout assignments exit=1 primary_only=True
-scout sudo-assignments exit=1 primary_only=True
-scout sudo-interspersed exit=1 primary_only=False
-scout sudo-auth exit=1 primary_only=True
-scout sudo-login-class exit=1 primary_only=True
-scout sudo-no-update exit=1 primary_only=True
-scout quoted exit=1 primary_only=True
-scout double-quoted exit=1 primary_only=True
-scout redirection exit=1 primary_only=True
-scout leading-redirection exit=1 primary_only=True
-scout nested exit=1 primary_only=True
-scout env-split exit=1 primary_only=True
-scout env-search exit=1 primary_only=True
-scout no-evaluation exit=1 primary_only=True
-secondmate explicit exit=1 primary_only=True
-secondmate config exit=1 primary_only=True
-secondmate direct exit=1 primary_only=True
-secondmate env exit=1 primary_only=True
-secondmate env-options exit=1 primary_only=True
-secondmate env-default exit=1 primary_only=True
-secondmate env-block exit=1 primary_only=True
-secondmate env-ignore exit=1 primary_only=True
-secondmate env-equals exit=1 primary_only=True
-secondmate env-dash exit=1 primary_only=True
-secondmate env-end-dash exit=1 primary_only=False
-secondmate env-nested-dash exit=1 primary_only=True
-secondmate command exit=1 primary_only=True
-secondmate exec exit=1 primary_only=True
-secondmate nohup exit=1 primary_only=True
-secondmate sudo exit=1 primary_only=True
-secondmate timeout exit=1 primary_only=True
-secondmate assignments exit=1 primary_only=True
-secondmate sudo-assignments exit=1 primary_only=True
-secondmate sudo-interspersed exit=1 primary_only=False
-secondmate sudo-auth exit=1 primary_only=True
-secondmate sudo-login-class exit=1 primary_only=True
-secondmate sudo-no-update exit=1 primary_only=True
-secondmate quoted exit=1 primary_only=True
-secondmate double-quoted exit=1 primary_only=True
-secondmate redirection exit=1 primary_only=True
-secondmate leading-redirection exit=1 primary_only=True
-secondmate nested exit=1 primary_only=True
-secondmate env-split exit=1 primary_only=True
-secondmate env-search exit=1 primary_only=True
-secondmate no-evaluation exit=1 primary_only=True
+=== ship: auggie ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the explicit harness argument must name a verified worker harness
+=== ship: auggie --model test-model ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env '/opt/Agent Tools/bin/auggie' --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: FOO="two words" env BAR="two words" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env -C "/opt/Agent Tools" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: command -p auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: exec -a "worker name" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: nohup auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: timeout -s TERM 1h env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: sudo FOO=1 -n auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: sudo --no-update -a passwd auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env --default-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env --block-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env --ignore-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env -- - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env 2>worker.log auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: env -S 'auggie --model x' ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: cd /tmp && env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: true | env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: (env auggie --model x) ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: FOO=$(touch .live-auggie/must-not-execute) env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== ship: CONFIG ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; config/crew-harness must name a verified worker harness
+=== scout: auggie ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the explicit harness argument must name a verified worker harness
+=== scout: auggie --model test-model ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env '/opt/Agent Tools/bin/auggie' --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: FOO="two words" env BAR="two words" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env -C "/opt/Agent Tools" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: command -p auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: exec -a "worker name" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: nohup auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: timeout -s TERM 1h env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: sudo FOO=1 -n auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: sudo --no-update -a passwd auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env --default-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env --block-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env --ignore-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env -- - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env 2>worker.log auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: env -S 'auggie --model x' ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: cd /tmp && env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: true | env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: (env auggie --model x) ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: FOO=$(touch .live-auggie/must-not-execute) env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== scout: CONFIG ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; config/crew-harness must name a verified worker harness
+=== secondmate: auggie ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the explicit harness argument must name a verified worker harness
+=== secondmate: auggie --model test-model ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env '/opt/Agent Tools/bin/auggie' --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: FOO="two words" env BAR="two words" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env -C "/opt/Agent Tools" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: command -p auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: exec -a "worker name" auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: nohup auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: timeout -s TERM 1h env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: sudo FOO=1 -n auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: sudo --no-update -a passwd auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env --default-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env --block-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env --ignore-signal auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env -- - /opt/tools/bin/auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env 2>worker.log auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: env -S 'auggie --model x' ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: cd /tmp && env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: true | env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: (env auggie --model x) ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: FOO=$(touch .live-auggie/must-not-execute) env auggie --model x ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; the raw launch command must name a verified worker harness
+=== secondmate: CONFIG ===
+exit=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.live-auggie/workers
+error: auggie is verified as a primary harness only and cannot run a crewmate, scout, or secondmate; config/secondmate-harness (falling back to config/crew-harness) must name a verified worker harness
+Every attempted worker launch was refused before metadata or command execution.
